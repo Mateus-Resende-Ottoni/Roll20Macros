@@ -15,27 +15,112 @@ Básicos:
 - energiaPorNivel
 
 Básicos derivados:
-- mod_forca             = [[floor((@{forca}-10)/2)]]
-- mod_destreza          = [[floor((@{destreza}-10)/2)]]
-- mod_constituicao      = [[floor((@{constituicao}-10)/2)]]
-- mod_inteligencia      = [[floor((@{inteligencia}-10)/2)]]
-- mod_sabedoria         = [[floor((@{sabedoria}-10)/2)]]
-- mod_carisma           = [[floor((@{carisma}-10)/2)]]
+- forca_mod             = [[floor((@{forca}-10)/2)]]
+- destreza_mod          = [[floor((@{destreza}-10)/2)]]
+- constituicao_mod      = [[floor((@{constituicao}-10)/2)]]
+- inteligencia_mod      = [[floor((@{inteligencia}-10)/2)]]
+- sabedoria_mod         = [[floor((@{sabedoria}-10)/2)]]
+- carisma_mod           = [[floor((@{carisma}-10)/2)]]
 - proficiencia_bonus    = [[floor((@{nivel}-1)/4) + 2]]
-- vida {Máximo}         = [[((1+@{nivel})*@{vidaPorNivel}) + (@{nivel}*@{mod_constituicao}) + @{outros_vida}]]
-- energia {Máximo}      = [[((@{nivel})*@{energiaPorNivel})[Energia da classe] + ({{@{selected|classe}, 0}=3}*@{tecnica_atributo})[Energia inicial] + @{outros_energia}[Outros bônus] ]]
-- defesa                = [[10 + @{mod_destreza} + @{outros_defesa}]]
+- vida {Máximo}         = [[((1+@{nivel})*@{vidaPorNivel}) + (@{nivel}*@{constituicao_mod}) + @{outros_vida}]]
+- energia {Máximo}      = [[((@{nivel})*@{energiaPorNivel})[Energia da classe] + ({{@{classe}, 0}>3}*@{tecnica_atributo})[Energia inicial] + @{outros_energia}[Outros bônus] ]]
+- defesa                = [[10 + @{destreza_mod} + @{outros_defesa}]]
+- iniciativa            = [[@{destreza_mod} + @{outros_iniciativa}]]
 
-Maestrias:
+Perícias: Cada perícia tem 3 valores 
+- maestria/especialização = 0 {sem maestria}, 1{maestria} ou 1.5{especialização}
+- outros bônus
+- pericia                 = [[@{atributo_mod}[Atributo] + (@{p_pericia_maestria}*{@proficiencia_bonus})[Maestria] + @{p_pericia_outros}[Outros]]]
+Não incluído aqui são perícias complementares e ofício
+Nota: para perícias com mais de um atributo de escolha (como luta), usar {@{atributo1_mod}, @{atributo2_mod}}kh
+
+
+
+
+
+
+
+
+
+
+
+- acrobacia_mod                  = [[@{destreza_mod}[Destreza] + floor(@{p_acrobacia_maestria}*{@proficiencia_bonus})[Maestria] + @{p_acrobacia_outros}[Outros]]]
+- p_acrobacia_maestria
+- p_acrobacia_outros
+- astucia_mod                    = [[@{inteligencia_mod}[Inteligência] + floor(@{p_astucia_maestria}*{@proficiencia_bonus})[Maestria] + @{p_astucia_outros}[Outros]]]
+- p_astucia_maestria
+- p_astucia_outros
+- atletismo_mod                  = [[@{forca_mod}[Força] + floor(@{p_atletismo_maestria}*{@proficiencia_bonus})[Maestria] + @{p_atletismo_outros}[Outros]]]
+- p_atletismo_maestria
+- p_atletismo_outros
+- enganacao_mod                  = [[@{carisma_mod}[Carisma] + floor(@{p_enganacao_maestria}*{@proficiencia_bonus})[Maestria] + @{p_enganacao_outros}[Outros]]]
+- p_enganacao_maestria
+- p_enganacao_outros
+- feiticaria_mod                 = [[@{inteligencia_mod}[Inteligencia] + floor(@{p_feiticaria_maestria}*{@proficiencia_bonus})[Maestria] + @{p_feiticaria_outros}[Outros]]]
+- p_feiticaria_maestria
+- p_feiticaria_outros
+- fortitude_mod                  = [[@{sabedoria_mod}[Sabedoria] + floor(@{p_fortitude_maestria}*{@proficiencia_bonus})[Maestria] + @{p_fortitude_outros}[Outros]]]
+- p_fortitude_maestria
+- p_fortitude_outros
+- furtividade_mod                = [[@{destreza_mod}[Destreza] + floor(@{p_furtividade_maestria}*{@proficiencia_bonus})[Maestria] + @{p_furtividade_outros}[Outros]]]
+- p_furtividade_maestria
+- p_furtividade_outros
+- historia_mod                   = [[@{inteligencia_mod}[Inteligência] + floor(@{p_historia_maestria}*{@proficiencia_bonus})[Maestria] + @{p_historia_outros}[Outros]]]
+- p_historia_maestria
+- p_historia_outros
+- integridade_mod                = [[@{constituicao_mod}[Constituição] + floor(@{p_integridade_maestria}*{@proficiencia_bonus})[Maestria] + @{p_integridade_outros}[Outros]]]
+- p_integridade_maestria
+- p_integridade_outros
+- intimidacao_mod                = [[@{carisma_mod}[Carisma] + floor(@{p_intimidacao_maestria}*{@proficiencia_bonus})[Maestria] + @{p_intimidacao_outros}[Outros]]]
+- p_intimidacao_maestria
+- p_intimidacao_outros
+- intuicao_mod                   = [[@{sabedoria_mod}[Sabedoria] + floor(@{p_intuicao_maestria}*{@proficiencia_bonus})[Maestria] + @{p_intuicao_outros}[Outros]]]
+- p_intuicao_maestria
+- p_intuicao_outros
+- investigacao_mod               = [[@{inteligencia_mod}[Inteligência] + floor(@{p_investigacao_maestria}*{@proficiencia_bonus})[Maestria] + @{p_investigacao_outros}[Outros]]]
+- p_investigacao_maestria
+- p_investigacao_outros
+- luta_mod                       = [[({@{forca_mod}, @{destreza_mod}}kh1)[Força/Destreza] + floor(@{p_luta_maestria}*{@proficiencia_bonus})[Maestria] + @{p_luta_outros}[Outros]]]
+- p_luta_maestria
+- p_luta_outros
+- medicina_mod                   = [[@{sabedoria_mod}[Sabedoria] + floor(@{p_medicina_maestria}*{@proficiencia_bonus})[Maestria] + @{p_medicina_outros}[Outros]]]
+- p_medicina_maestria
+- p_medicina_outros
+- ocultismo_mod                  = [[@{sabedoria_mod}[Sabedoria] + floor(@{p_ocultismo_maestria}*{@proficiencia_bonus})[Maestria] + @{p_ocultismo_outros}[Outros]]]
+- p_ocultismo_maestria
+- p_ocultismo_outros
+- percepcao_mod                  = [[@{sabedoria_mod}[Sabedoria] + floor(@{p_percepcao_maestria}*{@proficiencia_bonus})[Maestria] + @{p_percepcao_outros}[Outros]]]
+- p_percepcao_maestria
+- p_percepcao_outros
+- performance_mod                = [[@{carisma_mod}[Carisma] + floor(@{p_performance_maestria}*{@proficiencia_bonus})[Maestria] + @{p_performance_outros}[Outros]]]
+- p_performance_maestria
+- p_performance_outros
+- persuasao_mod                  = [[@{carisma_mod}[Carisma] + floor(@{p_persuasao_maestria}*{@proficiencia_bonus})[Maestria] + @{p_persuasao_outros}[Outros]]]
+- p_persuasao_maestria
+- p_persuasao_outros
+- pontaria_mod                   = [[({@{forca_mod}, @{destreza_mod}}kh1)[Força/Destreza] + floor(@{p_pontaria_maestria}*{@proficiencia_bonus})[Maestria] + @{p_pontaria_outros}[Outros]]]
+- p_pontaria_maestria
+- p_pontaria_outros
+- prestidigitacao_mod            = [[@{destreza_mod}[Destreza] + floor(@{p_prestidigitacao_maestria}*{@proficiencia_bonus})[Maestria] + @{p_prestidigitacao_outros}[Outros]]]
+- p_prestidigitacao_maestria 
+- p_prestidigitacao_outros
+- reflexos_mod                   = [[@{destreza_mod}[Destreza] + floor(@{p_reflexos_maestria}*{@proficiencia_bonus})[Maestria] + @{p_reflexos_outros}[Outros]]]
+- p_reflexos_maestria
+- p_reflexos_outros
+- vontade_mod                    = [[@{sabedoria_mod}[Sabedoria] + floor(@{p_vontade_maestria}*{@proficiencia_bonus})[Maestria] + @{p_vontade_outros}[Outros]]]
+- p_vontade_maestria
+- p_vontade_outros
+
 
 Escolhas: Esses valores são exatamente os valores de outros atributos, mas devem ser decididos pelo jogador
-- tecnica_atributo
-- tecnica_pericia
+- tecnica_atributo      = [[@{atributo}]]
+- tecnica_pericia       = [[@{pericia}]]
 
 Outros: Esses se referem a bônus gerais que afetam os atributos e seus respectivos valores/fórmulas
 - outros_vida
 - outros_energia
 - outros_defesa
+- outros iniciativa
 
 
 
